@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Result Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f3f5f9; padding: 32px; }
+    .card { max-width: 440px; margin: 30px auto; padding: 24px; background: white;
+      border-radius: 12px; box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+    label { display: block; margin-top: 14px; font-weight: 600; }
+    input { box-sizing: border-box; width: 100%; padding: 10px; margin-top: 6px;
+      border: 1px solid #cbd2df; border-radius: 6px; }
+    button { margin-top: 20px; width: 100%; padding: 12px; border: 0;
+      border-radius: 6px; background: #3157c8; color: white; cursor: pointer; }
+    #result { margin-top: 18px; padding: 14px; background: #eef3ff;
+      border-radius: 6px; white-space: pre-line; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Student Result Calculator</h1>
+    <p>Enter a name and marks in three subjects.</p>
+    <label for="studentName">Student name</label>
+    <input id="studentName" type="text" placeholder="Enter name">
+    <label for="mark1">Subject 1 marks (0-100)</label>
+    <input id="mark1" type="number" min="0" max="100">
+    <label for="mark2">Subject 2 marks (0-100)</label>
+    <input id="mark2" type="number" min="0" max="100">
+    <label for="mark3">Subject 3 marks (0-100)</label>
+    <input id="mark3" type="number" min="0" max="100">
+    <button onclick="calculateResult()">Calculate result</button>
+    <div id="result" aria-live="polite">Your result will appear here.</div>
+  </main>
+  <script>
+    function calculateResult() {
+      const name = document.getElementById("studentName").value.trim();
+      const ids = ["mark1", "mark2", "mark3"];
+      const raw = ids.map(id => document.getElementById(id).value);
+      const marks = raw.map(Number);
+      const output = document.getElementById("result");
+
+      if (!name || raw.some((v, i) => v === "" || !Number.isFinite(marks[i]) ||
+                                      marks[i] < 0 || marks[i] > 100)) {
+        output.textContent = "Enter a name and valid marks from 0 to 100 in all fields.";
+        return;
+      }
+
+      const total = marks.reduce((sum, mark) => sum + mark, 0);
+      const average = total / 3;
+      const grade = average >= 90 ? "A" : average >= 80 ? "B" :
+                    average >= 70 ? "C" : average >= 60 ? "D" : "F";
+      output.textContent = `Student: ${name}\nTotal: ${total}/300\nAverage: ${average.toFixed(2)}%\nGrade: ${grade}\nStatus: ${average >= 40 ? "Pass" : "Fail"}`;
+    }
+  </script>
+</body>
+</html>
